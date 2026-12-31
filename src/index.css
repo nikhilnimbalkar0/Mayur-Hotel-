@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-surface-canvas: #FAF8F5;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #F3F0EA;
+  --color-surface-subtle: #EAE5DC;
+
+  --color-ink-primary: #1C1917;
+  --color-ink-secondary: #57534E;
+  --color-ink-muted: #78716C;
+
+  --color-brand-primary: #9A3412;
+  --color-brand-hover: #7C2D12;
+  --color-brand-soft: #FFF7ED;
+  --color-brand-border: #FDBA74;
+
+  --color-border-default: #E7E5E4;
+  --color-border-strong: #D6D3D1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface-canvas);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3D1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A29E;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .kot-print-area,
+  .kot-print-area * {
+    visibility: visible;
+  }
+  .kot-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
